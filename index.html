@@ -1,0 +1,53 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Payroll System</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Block dashboard if not logged in -->
+<script>
+  if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>Demo Payroll</h2>
+
+  <a href="index.html" class="active">Dashboard</a>
+  <a href="employes.html">Employees</a>
+  <a href="attendance.html">Attendance</a>
+  <a href="earnings.html">Earnings</a>
+  <a href="deduction.html">Deductions</a>
+  <a href="payroll.html">Payroll</a>
+</div>
+
+<div class="topbar">
+  <button class="login-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="content">
+  <h1>Dashboard</h1>
+
+  <div class="grid">
+    <div class="card">Total Employees: <strong>12</strong></div>
+    <div class="card">Monthly Payroll: <strong>₹50000</strong></div>
+    <div class="card">Pending Leaves: <strong>4</strong></div>
+  </div>
+</div>
+
+<!-- Logout function -->
+<script>
+function logout() {
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

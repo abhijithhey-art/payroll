@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Final Payroll</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+function calculatePayroll() {
+    let rows = document.querySelectorAll(".payroll-row");
+
+    rows.forEach(row => {
+        let basic = Number(row.querySelector(".basic").value);
+        let hra = Number(row.querySelector(".hra").value);
+        let allow = Number(row.querySelector(".allow").value);
+        let leaves = Number(row.querySelector(".leave").value);
+        let pf = Number(row.querySelector(".pf").value);
+        let latefine = Number(row.querySelector(".late").value);
+        let expense = Number(row.querySelector(".expense").value);
+
+        // Per-day salary deduction
+        let perDay = basic / 30;
+        let leaveDeduction = perDay * leaves;
+
+        // Earnings
+        let totalEarnings = basic + hra + allow;
+
+        // Deductions
+        let totalDeductions = leaveDeduction + pf + latefine + expense;
+
+        // Net Salary
+        let net = totalEarnings - totalDeductions;
+
+        row.querySelector(".earnings").innerText = totalEarnings;
+        row.querySelector(".deductions").innerText = totalDeductions;
+        row.querySelector(".net").innerText = net;
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>Demo Payroll</h2>
+  <a href="index.html">Dashboard</a>
+  <a href="employes.html">Employees</a>
+  <a href="attendance.html">Attendance</a>
+  <a href="earnings.html">Earnings</a>
+  <a href="deduction.html">Deductions</a>
+  <a href="payroll.html" class="active">Payroll</a>
+</div>
+
+<div class="content">
+<h1>Payroll Calculator</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Basic</th>
+      <th>HRA</th>
+      <th>Allowance</th>
+      <th>Leaves</th>
+      <th>PF</th>
+      <th>Late Fine</th>
+      <th>Expense</th>
+      <th>Total Earnings</th>
+      <th>Total Deductions</th>
+      <th>Net Salary</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <!-- Employee 1 -->
+    <tr class="payroll-row">
+      <td>Nasaru rahman</td>
+      <td><input type="number" class="basic" value="30000"></td>
+      <td><input type="number" class="hra" value="5000"></td>
+      <td><input type="number" class="allow" value="4200"></td>
+      <td><input type="number" class="leave" value="1"></td>
+      <td><input type="number" class="pf" value="2000"></td>
+      <td><input type="number" class="late" value="200"></td>
+      <td><input type="number" class="expense" value="500"></td>
+
+      <td class="earnings">0</td>
+      <td class="deductions">0</td>
+      <td class="net">0</td>
+    </tr>
+
+    <!-- Employee 2 -->
+    <tr class="payroll-row">
+      <td>Sinan k</td>
+      <td><input type="number" class="basic" value="28000"></td>
+      <td><input type="number" class="hra" value="4500"></td>
+      <td><input type="number" class="allow" value="4000"></td>
+      <td><input type="number" class="leave" value="0"></td>
+      <td><input type="number" class="pf" value="1850"></td>
+      <td><input type="number" class="late" value="0"></td>
+      <td><input type="number" class="expense" value="300"></td>
+
+      <td class="earnings">0</td>
+      <td class="deductions">0</td>
+      <td class="net">0</td>
+    </tr>
+
+  </tbody>
+</table>
+
+<button class="btn-primary" onclick="calculatePayroll()" style="margin-top:20px;">
+  Calculate Payroll
+</button>
+
+</div>
+</body>
+</html>

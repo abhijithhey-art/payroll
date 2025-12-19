@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employees</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Demo Payroll</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="employes.html" class="active">Employees</a>
+    <a href="attendence.html">Attendance</a>
+    <a href="earnings.html">Earnings</a>
+    <a href="deduction.html">Deductions</a>
+    <a href="payroll.html">Payroll</a>
+  </div>
+
+  <div class="content">
+    <h1>Employees</h1>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Department</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>EMP001</td>
+        <td>nasru rahman</td>
+        <td>Developer</td>
+        <td>IT</td>
+        <td>Active</td>
+      </tr>
+      <tr>
+        <td>EMP002</td>
+        <td>sinan k</td>
+        <td>React Developer</td>
+        <td>IT</td>
+        <td>Active</td>
+      </tr>
+    </table>
+
+    <!-- Add Employee Form -->
+    <h2>Add New Employee</h2>
+
+    <form>
+      <label>Employee ID</label><br>
+      <input type="text" placeholder="EMP003"><br><br>
+
+      <label>Employee Name</label><br>
+      <input type="text" placeholder="Employee Name"><br><br>
+
+      <label>Job Role</label><br>
+      <input type="text" placeholder="Job Role"><br><br>
+
+      <label>Department</label><br>
+      <select>
+        <option>Select Department</option>
+        <option>IT</option>
+        <option>HR</option>
+        <option>Finance</option>
+        <option>Marketing</option>
+      </select><br><br>
+
+      <label>Status</label><br>
+      <select>
+        <option>Select Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select><br><br>
+
+      <button type="submit">Add Employee</button>
+    </form>
+
+  </div>
+
+</body>
+</html>
